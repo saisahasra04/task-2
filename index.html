@@ -1,105 +1,127 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>SkillSphere - Online Courses</title>
-  <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Entertainment Hub</title>
+  <link rel="stylesheet" href="style.css" />
 </head>
 <body>
+  <!-- Navigation -->
+  <nav>
+    <button onclick="showSection('home')">Home</button>
+    <button onclick="showSection('movies')">Movies</button>
+    <button onclick="showSection('music')">Music</button>
+    <button onclick="showSection('quiz')">Quiz</button>
+    <button onclick="showSection('joke')">Joke</button>
+    <button onclick="openModal()">Login / Signup</button>
+    <button onclick="toggleTheme()">🌙/☀️ Theme</button>
+  </nav>
 
-  <!-- Header with Navigation -->
-  <header>
-    <nav>
-      <h2 class="logo">SkillSphere</h2>
-      <ul>
-        <li><a href="#home">Home</a></li>
-        <li><a href="#courses">Courses</a></li>
-        <li><a href="#contact">Contact</a></li>
-        <li><a href="#todo">To-Do</a></li>
-      </ul>
-    </nav>
-  </header>
+  <!-- Home -->
+  <section id="home">
+    <h1>Welcome to Entertainment Hub</h1>
+    <p>Movies, Music & Fun in one place!</p>
+  </section>
 
-  <!-- Hero Section -->
-  <section id="home" class="hero">
-    <div class="hero-content">
-      <h1>Grow Your Career with Expert-Led Courses 🎓</h1>
-      <p>Practical skills, modern tools, and flexible learning — all in one place.</p>
-      <button class="cta-btn">Get Started</button>
+  <!-- Movies -->
+  <section id="movies">
+    <h2>🎬 Popular Movies</h2>
+
+    <div class="card">
+      <img src="https://m.media-amazon.com/images/I/81p+xe8cbnL._AC_SL1500_.jpg" alt="Inception">
+      <h3>Inception</h3>
+      <button class="button">Watch Now</button>
+    </div>
+
+    <div class="card">
+      <img src="https://m.media-amazon.com/images/I/71niXI3lxlL._AC_SL1188_.jpg" alt="Avengers: Endgame">
+      <h3>Avengers: Endgame</h3>
+      <button class="button">Watch Now</button>
+    </div>
+
+    <!-- ✅ Fixed Interstellar poster -->
+    <div class="card">
+      <img src="https://upload.wikimedia.org/wikipedia/en/b/bc/Interstellar_film_poster.jpg" alt="Interstellar Poster">
+      <h3>Interstellar</h3>
+      <button class="button">Watch Now</button>
     </div>
   </section>
 
-  <!-- Courses Section -->
-  <section id="courses" class="courses">
-    <h2>💡 Popular Courses</h2>
-    <div class="course-list">
+  <!-- Music -->
+  <section id="music">
+    <h2>🎵 Top Songs</h2>
+    <ul class="music-list">
+      <li>Shape of You <button class="button" onclick="playSong(0)">Play</button></li>
+      <li>Blinding Lights <button class="button" onclick="playSong(1)">Play</button></li>
+      <li>Calm Down <button class="button" onclick="playSong(2)">Play</button></li>
+      <li>Levitating <button class="button" onclick="playSong(3)">Play</button></li>
+    </ul>
+  </section>
 
-      <div class="course-item">
-        <img src="https://cdn-icons-png.flaticon.com/512/919/919851.png" alt="Web Dev">
-        <h3>Web Development</h3>
-        <p>Build stunning websites with HTML, CSS & JavaScript.</p>
-        <button class="enroll-btn">Enroll - ₹1500</button>
-      </div>
+  <!-- Quiz -->
+  <section id="quiz">
+    <h2>🎯 Entertainment Quiz</h2>
 
-      <div class="course-item">
-        <img src="https://cdn-icons-png.flaticon.com/512/5968/5968292.png" alt="JS">
-        <h3>JavaScript Essentials</h3>
-        <p>Master the basics of JS and interactive web apps.</p>
-        <button class="enroll-btn">Enroll - ₹1500</button>
-      </div>
+    <!-- Q1 -->
+    <div class="card" style="width:auto;display:block;max-width:700px;">
+      <p><b>Q1:</b> Who directed the movie “Inception”?</p>
+      <button class="button" onclick="checkAnswer('q1','Christopher Nolan','Christopher Nolan')">Christopher Nolan</button>
+      <button class="button" onclick="checkAnswer('q1','Steven Spielberg','Christopher Nolan')">Steven Spielberg</button>
+      <button class="button" onclick="checkAnswer('q1','James Cameron','Christopher Nolan')">James Cameron</button>
+      <p id="q1-result"></p>
+    </div>
 
-      <div class="course-item">
-        <img src="https://cdn-icons-png.flaticon.com/512/919/919852.png" alt="Python">
-        <h3>Python Programming</h3>
-        <p>Powerful, beginner-friendly language for all fields.</p>
-        <button class="enroll-btn">Enroll - ₹3000</button>
-      </div>
+    <!-- Q2 -->
+    <div class="card" style="width:auto;display:block;max-width:700px;">
+      <p><b>Q2:</b> In <i>Interstellar</i>, which robot accompanies the crew?</p>
+      <button class="button" onclick="checkAnswer('q2','TARS','TARS')">TARS</button>
+      <button class="button" onclick="checkAnswer('q2','JARVIS','TARS')">JARVIS</button>
+      <button class="button" onclick="checkAnswer('q2','R2-D2','TARS')">R2-D2</button>
+      <p id="q2-result"></p>
+    </div>
 
-      <div class="course-item">
-        <img src="https://cdn-icons-png.flaticon.com/512/5968/5968282.png" alt="Java">
-        <h3>Java</h3>
-        <p>Learn object-oriented programming with Java.</p>
-        <button class="enroll-btn">Enroll - ₹3500</button>
-      </div>
+    <!-- Q3 -->
+    <div class="card" style="width:auto;display:block;max-width:700px;">
+      <p><b>Q3:</b> Who sings “Blinding Lights”?</p>
+      <button class="button" onclick="checkAnswer('q3','The Weeknd','The Weeknd')">The Weeknd</button>
+      <button class="button" onclick="checkAnswer('q3','Ed Sheeran','The Weeknd')">Ed Sheeran</button>
+      <button class="button" onclick="checkAnswer('q3','Dua Lipa','The Weeknd')">Dua Lipa</button>
+      <p id="q3-result"></p>
+    </div>
 
-      <div class="course-item">
-        <img src="https://cdn-icons-png.flaticon.com/512/5968/5968705.png" alt="DevOps">
-        <h3>DevOps</h3>
-        <p>Streamline workflows and boost collaboration.</p>
-        <button class="enroll-btn">Enroll - ₹4000</button>
-      </div>
-
-      <div class="course-item">
-        <img src="https://cdn-icons-png.flaticon.com/512/6132/6132222.png" alt="C#">
-        <h3>C# Development</h3>
-        <p>Create desktop apps & games with C#.</p>
-        <button class="enroll-btn">Enroll - ₹2500</button>
-      </div>
+    <!-- Q4 -->
+    <div class="card" style="width:auto;display:block;max-width:700px;">
+      <p><b>Q4:</b> In the Avengers, who wields Mjölnir?</p>
+      <button class="button" onclick="checkAnswer('q4','Thor','Thor')">Thor</button>
+      <button class="button" onclick="checkAnswer('q4','Hulk','Thor')">Hulk</button>
+      <button class="button" onclick="checkAnswer('q4','Hawkeye','Thor')">Hawkeye</button>
+      <p id="q4-result"></p>
     </div>
   </section>
 
-  <!-- Contact Section -->
-  <section id="contact" class="contact">
-    <h2>📩 Contact Us</h2>
-    <form id="contact-form">
-      <input type="text" id="name" name="name" placeholder="Your Name" required>
-      <input type="email" id="email" name="email" placeholder="Your Email" required>
-      <textarea id="message" name="message" placeholder="Your Message" required></textarea>
-      <button type="submit">Send Message</button>
-    </form>
+  <!-- Jokes -->
+  <section id="joke">
+    <h2>😂 Want a Joke?</h2>
+    <button class="button" onclick="fetchJoke()">Get a Joke (API)</button>
+    <button class="button" onclick="randomLocalJoke()">Another Joke</button>
+    <p id="joke-text">Click to get a joke!</p>
+    <p id="joke-local"></p>
   </section>
 
-  <!-- To-Do Section -->
-  <section id="todo" class="todo">
-    <h2>📝 To-Do List</h2>
-    <div class="todo-box">
-      <input type="text" id="task-input" placeholder="Add a new task">
-      <button id="add-task">Add Task</button>
+  <!-- Modal -->
+  <div id="authModal" class="modal">
+    <div class="modal-content">
+      <span class="close" onclick="closeModal()">&times;</span>
+      <h2>Login / Signup</h2>
+      <input type="text" id="username" placeholder="Username">
+      <input type="password" id="password" placeholder="Password">
+      <button class="button" onclick="login()">Submit</button>
+      <p id="login-msg"></p>
     </div>
-    <ul id="task-list"></ul>
-  </section>
+  </div>
 
   <script src="script.js"></script>
 </body>
 </html>
+
